@@ -8,7 +8,7 @@ is a normal result. Nothing is sent.
     hub task show <id>
 
 Then `playbooks/inbox-preferences.md` and `memory/learnings.md`. The mailbox is the `Mailbox:` line in
-`AGENT.md`.
+`AGENTS.md`.
 
 ## 2. Run the rules first
     mail rules run

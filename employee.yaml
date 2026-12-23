@@ -32,7 +32,7 @@ schedules:
 # Declaring access here does not create it; the mailbox is granted in the mail connector.
 access:
   - service: gmail
-    identity: "ana@acme.example"     # the same address as the Mailbox: line in AGENT.md
+    identity: "ana@acme.example"     # the same address as the Mailbox: line in AGENTS.md
     can: [read, draft]               # never send
     env: GOOGLE_SA_KEY
     note: "reads and drafts on its assigned mailbox; never files a send"

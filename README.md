@@ -43,7 +43,7 @@ Test a rules change before it goes live: dry-run with `mail rules run --dry-run`
 
 1. Create `<your-org>/emp-<name>-inbox` from this template
    (`gh repo create --template ticoteam/example-inbox`).
-2. Put the assigned address on the `Mailbox:` line in `AGENT.md` and in `employee.yaml`, and
+2. Put the assigned address on the `Mailbox:` line in `AGENTS.md` and in `employee.yaml`, and
    replace `ana@acme.example` in `rules/mail-rules.yaml` with the same address.
 3. Ask BotOps to set up an inbox bot from that repository. It registers the bot, seeds the weekday
    and weekend passes, and runs `hub bot check`. The bot stays `planned` until you activate it.
