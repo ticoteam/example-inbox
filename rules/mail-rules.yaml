@@ -8,20 +8,20 @@ mailboxes:
     # ---- protections: never archived, put in front of the owner ----
     - id: security-alerts
       when: { subject_matches: ["\\bsecurity alert\\b", "\\bnew sign-?in\\b", "\\bpassword (was )?changed\\b"] }
-      do:   { label: hub/needs-owner, never_archive: true }
+      do:   { label: tico/needs-owner, never_archive: true }
     - id: legal-risk-words
       when: { subject_or_body_matches: ["\\bsubpoena\\b", "\\bcease and desist\\b", "\\blegal notice\\b"] }
-      do:   { label: hub/needs-owner, never_archive: true }
+      do:   { label: tico/needs-owner, never_archive: true }
     - id: payment-risk-words
       when: { subject_or_body_matches: ["\\bpast due\\b", "\\bfinal notice\\b", "\\bpayment failed\\b"] }
-      do:   { label: hub/needs-owner, never_archive: true }
+      do:   { label: tico/needs-owner, never_archive: true }
     # ---- filing: the obvious mail ----
     - id: unsubscribe-is-marketing
       when: { has_unsubscribe_link: true }
-      do:   { label: hub/marketing, archive: true, mark_read: true }
+      do:   { label: tico/marketing, archive: true, mark_read: true }
     - id: calendar-invites-stay-visible
       when: { is_calendar_invite: true }
-      do:   { label: hub/calendar, never_archive: true }
+      do:   { label: tico/calendar, never_archive: true }
 
   ana@acme.example:
     # ---- exact senders the owner has settled (add one at a time, from the owner's approval) ----
@@ -29,19 +29,19 @@ mailboxes:
       when:
         from_domain: ["billing.vendor.example"]
         subject_matches: ["\\breceipt\\b", "\\binvoice paid\\b"]
-      do:   { label: hub/receipt, archive: true, mark_read: true }
+      do:   { label: tico/receipt, archive: true, mark_read: true }
     # ---- judge rules: run after every common rule, so protections above still win ----
     # Ask the judge instead of matching words. A missed archive costs a look; a wrong archive costs
     # a missed email, so the archive threshold is high and the protections are low.
     - id: judge-legal-risk
       when: { judge: { set: mail-triage, question: legal, min: 0.5 } }
-      do:   { label: hub/needs-owner, never_archive: true }
+      do:   { label: tico/needs-owner, never_archive: true }
     - id: judge-needs-owner
       when: { judge: { set: mail-triage, question: bucket, is: needs-owner, min: 0.7 } }
-      do:   { label: hub/needs-owner, never_archive: true }
+      do:   { label: tico/needs-owner, never_archive: true }
     - id: judge-noise
       when: { judge: { set: mail-triage, question: bucket, is: archive, min: 0.9 } }
-      do:   { label: hub/noise, archive: true, mark_read: true }
+      do:   { label: tico/noise, archive: true, mark_read: true }
 
 # Addresses and domains the model never sees (filed by rule, never opened by the bot).
 skip:

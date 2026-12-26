@@ -8,4 +8,4 @@
 
 Every change comes with a reason on the task and a dry run. See `playbooks/tune-the-rules.md`.
 Judge rules use the judge provider configured for the install; the judge's questions and thresholds
-live in the hub's `questions/mail-triage.json`, not here.
+live in Tico's automation question sets (`tico automation question-sets`), not here.

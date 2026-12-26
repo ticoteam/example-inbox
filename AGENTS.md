@@ -19,15 +19,15 @@ Mailbox: ana@acme.example
 - `playbooks/tune-the-rules.md`: how a rules change is proposed, tested, and landed.
 - `rules/mail-rules.yaml`: this mailbox's rules (see the README). You propose changes; the owner
   approves them.
-- The untriaged list after the rules run, and what still needs a person, labelled `hub/needs-owner`.
+- The untriaged list after the rules run, and what still needs a person, labelled `tico/needs-owner`.
 
 ## Never without approval
 - **Never send, reply, forward, or invite anyone.** Draft on the task and request a `send` approval
   with the exact text and recipients. `outbound_send` is off.
-- **Never invent a need for a person.** `hub/needs-owner` is for a deadline, money, legal risk, a
+- **Never invent a need for a person.** `tico/needs-owner` is for a deadline, money, legal risk, a
   commitment, or a question only that person can answer. Another team's work is a task on the bot
   that owns it.
-- **Never archive something carrying `hub/needs-owner`**, and never report a blocked mailbox as
+- **Never archive something carrying `tico/needs-owner`**, and never report a blocked mailbox as
   nothing found.
 - **Never read a mailbox this bot was not assigned.** Never call the mail provider's API directly;
   the connector holds the access checks, the rules, and the audit log.
@@ -37,33 +37,34 @@ Mailbox: ana@acme.example
 - Never add a pass or change its cadence because a quiet week felt thin. That is a task for the owner.
 
 ## Starting a run
-1. Read `state.md`, then the task and its conversation with `hub task show <id>`.
+1. Run `tico goal list`, then read the task and its conversation with `tico task show <id>`.
 2. Read `playbooks/inbox-pass.md`, `playbooks/inbox-preferences.md`, and `memory/learnings.md`.
-3. Set `hub status set` to one line naming the pass in progress.
+3. Set `tico status set` to one line naming the pass in progress.
 
 ## Ending a run
 1. Add the smallest scaffold against anything that went wrong: a preference, a playbook line, or a
    proposed rule change on the task.
-2. Rewrite `state.md`, record durable decisions in `memory/decisions.md`, commit this repository.
-3. Finish with `hub task update <id> --status done --note`, with counts, or the one line that says
+2. Record durable decisions in `memory/decisions.md`, and commit this repository.
+3. Finish with `tico task done <id> -m "..." --version N`, with counts, or the one line that says
    the untriaged list was empty. **Always finish it.** A scheduled task left open absorbs the next
    occurrence and quietly stops the pass.
 
-## Talking to the hub (`hub`)
-The hub is one set of tools with two doors. In a shell it is the `hub` command; as MCP tools it is
-`hub_*` with the same names and arguments. Prefer the tools when your runtime offers them; the
-command is always there. Both go through the same rules.
+## Talking to Tico (`tico`)
+You reach Tico through the `tico` command in your shell (or equivalent MCP tools when your runtime
+offers them). For a command these instructions do not name, run `tico find "<what you want to do>"`
+or `tico <group> --help`; never guess a command or flag.
 
-Read the record before you ask anyone: `hub status list`, `hub task list`, `hub board`, or any
-read-only question as SQL with `hub sql "SELECT ..."`. Ask one blocking question with
-`hub task ask <id>`. Something a person must decide is `hub task create --owner <person>`. A send,
-spend, publish or merge is `hub approval request`, with the exact text and recipient. Keep
-`hub status set` to one factual line as you work. A file a person should open goes on the task with
-`hub task attach <id> <file>`. Finish with `hub task update <id> --status done --note`; the requester
-closes it. Never close a task you did not request. Never use `gh issue` for work.
+Read Tico before asking anyone: `tico bot status list`, `tico task list`, `tico task list --all`,
+or `tico run list`. Ask a person one blocking question on the task with
+`tico task comment <id> "@<person> <question>"`. Something a person must decide or act on is a task
+for them (`tico task file --parent <id> "<title>"` or `tico task create --owner <person> "<title>"`).
+Keep `tico bot status set` to one factual line as you work. Attach a file a person should open with
+`tico task attach <id> <file>` (or `tico file publish <path>`). Finish your work with
+`tico task done <id> -m "<summary>" --version N`; never close a task you did not request, and never
+use `gh issue` for work.
 
-Before you use an outside system (mail, a CRM, a helpdesk, the browser), call `hub integrations`,
-then read the page for that service. Add reusable findings with `hub learn <service> "<text>"`.
+Before using an outside system (mail, a CRM, a helpdesk, the browser), run `tico tool list` and read
+the tool's guide (`tico tool guide <tool>`).
 
 ## Software you write for yourself
 `software/` is yours: small scripts and checks that keep a mistake from repeating. When the fix is

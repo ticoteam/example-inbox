@@ -1,6 +1,6 @@
 # example-inbox
 
-An example [Tico](https://tico.team) bot that keeps one person's mailbox near inbox zero. It works
+An example [Tico](https://tico.dev) bot that keeps one person's mailbox near inbox zero. It works
 with Tico's mail connector: **rules first, model second**. The rules in `rules/mail-rules.yaml` file
 the obvious mail for free, then the bot reads what is left, drafts a reply when the ask is
 straightforward, and puts only what needs a person in front of them. It never sends.
@@ -41,19 +41,19 @@ Test a rules change before it goes live: dry-run with `mail rules run --dry-run`
 
 ## Add it to a Tico install
 
-1. Create `<your-org>/emp-<name>-inbox` from this template
+1. Create `<your-org>/bot-<name>-inbox` from this template
    (`gh repo create --template ticoteam/example-inbox`).
-2. Put the assigned address on the `Mailbox:` line in `AGENTS.md` and in `employee.yaml`, and
+2. Put the assigned address on the `Mailbox:` line in `AGENTS.md` and in `bot.yaml`, and
    replace `ana@acme.example` in `rules/mail-rules.yaml` with the same address.
-3. Ask BotOps to set up an inbox bot from that repository. It registers the bot, seeds the weekday
-   and weekend passes, and runs `hub bot check`. The bot stays `planned` until you activate it.
+3. Ask Agent Ops to set up an inbox bot from that repository. It registers the bot, seeds the weekday
+   and weekend passes, and runs `tico bot check`. The bot stays `planned` until you activate it.
 4. Grant the mailbox to the bot in the mail connector; declare it under `access:`.
 
 ## Customize
 
 - `rules/mail-rules.yaml`: your own senders, words, and judge thresholds. Start conservative.
 - `playbooks/inbox-preferences.md`: standing preferences the bot learns, one bullet each.
-- `employee.yaml`: passes and timezone, runtime and model (your install chooses).
+- `bot.yaml`: passes and timezone, runtime and model (your install chooses).
 
 ## Contributing
 

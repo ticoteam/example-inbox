@@ -3,7 +3,7 @@ display_name: "Inbox"
 labels: [owner:inbox]
 reads: []                        # other bot repositories this one may clone read-only
 
-# Runtime and model are left to your install (hub registry defaults apply). Override here only if
+# Runtime and model are left to your install (your team's provider choice in Settings > Computers applies). Override here only if
 # this bot needs something different:
 # runtime: <your runtime>
 # model: <your model>
@@ -13,8 +13,8 @@ max_run_minutes: 60
 outbound_send: false
 
 # Weekdays three passes, weekends one. Set the timezone to the mailbox owner's. Once installed, the
-# hub's rows are the routines: change them with `hub routine set`.
-schedules:
+# Routines are automations in Tico (`tico automation create --file -` or the Automations page).
+routines:
   - id: weekday-inbox-pass
     title: Weekday inbox pass
     cron: "0 7,12,16 * * 1-5"
@@ -30,7 +30,7 @@ schedules:
 
 # Not listed is not allowed. `env:` names the variable a credential arrives in, never the value.
 # Declaring access here does not create it; the mailbox is granted in the mail connector.
-access:
+tools:
   - service: gmail
     identity: "ana@acme.example"     # the same address as the Mailbox: line in AGENTS.md
     can: [read, draft]               # never send

@@ -11,7 +11,7 @@ The outcome is one small change to `rules/mail-rules.yaml`, tested, with the own
    that archives.
 3. **Dry-run against real mail:** `mail rules run --dry-run` and `mail rules explain <id>` for a
    few known messages, including one that must NOT match. Note the counts.
-4. **Ask the owner** with `hub task ask <id>`: the rule, what it would have done this month, and the
+4. **Ask the owner** with `tico task comment <id> "@<person> <question>"`: the rule, what it would have done this month, and the
    worst case. A protection that only adds a label does not need approval.
 5. **Land it** as a commit on this repository with a one-line message and the task id. Record the
    decision in `memory/decisions.md`.

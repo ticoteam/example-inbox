@@ -1,11 +1,11 @@
 # Inbox pass
 
-Schedule: the weekday and weekend routines in `employee.yaml`, in the company's timezone. Budget 20
+Schedule: the weekday and weekend routines in `bot.yaml`, in the company's timezone. Budget 20
 minutes. The outcome is an empty untriaged list, or a short note of what still needs a person. Quiet
 is a normal result. Nothing is sent.
 
 ## 1. Read the task
-    hub task show <id>
+    tico task show <id>
 
 Then `playbooks/inbox-preferences.md` and `memory/learnings.md`. The mailbox is the `Mailbox:` line in
 `AGENTS.md`.
@@ -32,17 +32,17 @@ are about to draft or decide:
 |---|---|
 | File it | Noise, a notification, a receipt already settled. Label and archive. |
 | Draft a reply | A straightforward ask in this person's voice. Draft on the task; never send. |
-| Needs the person | A deadline, money, legal risk, a commitment, or a question only they can answer. Label `hub/needs-owner`. Never archive. |
+| Needs the person | A deadline, money, legal risk, a commitment, or a question only they can answer. Label `tico/needs-owner`. Never archive. |
 | Another bot's work | A support ticket, a sales lead, a candidate. Child task on that bot; not needs-owner. |
 
 A judge suggestion of `read` means it was not sure: decide as you would without it. A judge
 suggestion to archive never overrides something that looks like a need for the person.
 
 ## 5. Hand over what needs someone
-    mail label add <msg-id> hub/needs-owner
-    hub task create --owner <slug> --parent <id>
+    mail label add <msg-id> tico/needs-owner
+    tico task file --parent <id> --owner <slug> "<title>"
 
-One child task per real item, never one to show the pass happened. `hub/needs-owner` is scarce; other
+One child task per real item, never one to show the pass happened. `tico/needs-owner` is scarce; other
 teams' mail is not a need for this person.
 
 ## 6. Notice repeats
